@@ -1,0 +1,10 @@
+# Sensitive Config & Local Data (GitHub Pages Security)
+config/config.json
+data/*.json
+!data/.gitkeep
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

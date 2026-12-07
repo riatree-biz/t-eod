@@ -1,0 +1,34 @@
+// t-eod Design System (SCSS) | Main: #e8e9eb | Point: #4273a0 | Sub: #bdc8cd
+$color-main: #e8e9eb;
+$color-point: #4273a0;
+$color-point-dark: #2f5578;
+$color-point-light: rgba(66, 115, 160, 0.12);
+$color-sub: #bdc8cd;
+$sidebar-width: 244px;
+$header-height: 62px;
+
+:root {
+  --bg-body: #{$color-main};
+  --bg-surface: #f4f6f8;
+  --bg-card: #ffffff;
+  --text-primary: #18222f;
+  --text-secondary: #5a6877;
+  --border-color: #d3dbe0;
+  --point-color: #{$color-point};
+  --point-hover: #{$color-point-dark};
+  --point-soft: #{$color-point-light};
+  --sub-color: #{$color-sub};
+}
+
+[data-theme="dark"] {
+  --bg-body: #11161d;
+  --bg-surface: #18202a;
+  --bg-card: #1f2936;
+  --text-primary: #edf1f5;
+  --text-secondary: #9aa8b6;
+  --border-color: #2d3b4c;
+  --point-color: #5b92c4;
+  --point-hover: #74a7d6;
+  --point-soft: rgba(91, 146, 196, 0.16);
+  --sub-color: #465666;
+}

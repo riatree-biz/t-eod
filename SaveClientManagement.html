@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>t-eod | 거래처관리</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header id="appHeader"></header><aside id="appSidebar"></aside>
+  <div id="appWrapper" class="app-wrapper">
+    <main class="app-container">
+      <div class="page-header">
+        <div><h1 class="page-title">수임 거래처 마스터 관리</h1><p class="page-desc">거래처 기본정보 및 Tax ID·비밀번호를 관리하며 설정에 따라 개인정보 마스킹(*)이 적용됩니다.</p></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="cliExcelTplBtn" class="btn btn-sm">📄 엑셀 양식받기</button>
+          <button type="button" id="cliExcelUploadBtn" class="btn btn-sm">📥 엑셀 업로드</button>
+          <input type="file" id="cliExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" />
+          <button type="button" id="cliExcelExportBtn" class="btn btn-primary btn-sm">📤 엑셀 내보내기</button>
+        </div>
+      </div>
+      <section class="card">
+        <div class="card-header"><div class="card-title">➕ 거래처 등록 / 수정</div></div>
+        <form id="cliForm" class="form-grid">
+          <input type="hidden" id="cliEditId" />
+          <div class="form-group"><label class="form-label">거래처명 <span class="req">*</span></label><input type="text" id="cliName" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label">거래주(대표자) <span class="req">*</span></label><input type="text" id="cliOwner" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label">업체연락처</label><input type="text" id="cliPhone" class="form-control" /></div>
+          <div class="form-group"><label class="form-label">휴대전화</label><input type="text" id="cliMobile" class="form-control" /></div>
+          <div class="form-group"><label class="form-label">계좌번호</label><input type="text" id="cliAccount" class="form-control" /></div>
+          <div class="form-group"><label class="form-label">Tax ID (사업자번호)</label><input type="text" id="cliTaxId" class="form-control" /></div>
+          <div class="form-group"><label class="form-label">세무/홈택스 비밀번호</label><input type="text" id="cliTaxPw" class="form-control" /></div>
+          <div class="form-group"><label class="form-label">사업자등록증/파일 첨부</label><input type="file" id="cliFiles" class="form-control" multiple /></div>
+          <div class="form-group full"><label class="form-label">비고</label><input type="text" id="cliNote" class="form-control" /></div>
+          <div class="form-group full" style="flex-direction:row; justify-content:flex-end; gap:8px;"><button type="button" id="cliResetBtn" class="btn">초기화</button><button type="submit" class="btn btn-primary">거래처 저장</button></div>
+        </form>
+      </section>
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🏢 등록 거래처 목록</div>
+          <div class="search-bar-wrap">
+            <input type="text" id="cliSearchInput" class="form-control search-input-box" placeholder="거래처명 / 거래주 / Tax ID 검색..." />
+            <button type="button" id="cliSearchResetBtn" class="btn btn-sm">초기화</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>거래처명</th><th>거래주</th><th>업체연락처</th><th>휴대전화</th><th>계좌번호</th><th>Tax ID</th><th>비밀번호</th><th>비고</th><th>첨부</th><th>관리</th></tr></thead><tbody id="cliTableBody"></tbody></table></div>
+      </section>
+    </main><footer id="appFooter"></footer>
+  </div>
+  <script src="js/types.js"></script><script src="js/store.js"></script><script src="js/security.js"></script><script src="js/excel.js"></script><script src="js/ui.js"></script><script src="js/modules/client.js"></script>
+  <script>TeodUI.initShell('SaveClientManagement.html'); TeodSecurity.guardPageAccess(() => TeodClientModule.init());</script>
+</body>
+</html>

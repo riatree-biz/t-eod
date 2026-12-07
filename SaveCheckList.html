@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>t-eod | 데일리 체크리스트</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="appHeader"></header><aside id="appSidebar"></aside>
+  <div id="appWrapper" class="app-wrapper">
+    <main class="app-container">
+      <div class="page-header">
+        <div><h1 class="page-title">데일리 세무 체크리스트</h1><p class="page-desc">일자별 필수 마감 점검 항목과 증빙 파일·이미지를 관리합니다.</p></div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <label class="form-label">조회 일자</label><input type="date" id="chkFilterDate" class="form-control" style="width:160px;" />
+          <button type="button" id="chkShowAllBtn" class="btn btn-sm">전체일자 보기</button>
+        </div>
+      </div>
+      <section class="card">
+        <div class="card-header"><div class="card-title">➕ 체크리스트 항목 등록</div></div>
+        <form id="chkForm" class="form-grid">
+          <div class="form-group"><label class="form-label">대상 일자 <span class="req">*</span></label><input type="date" id="chkDate" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label">우선순위</label><select id="chkPriority" class="form-control"><option value="긴급">긴급</option><option value="높음">높음</option><option value="보통" selected>보통</option></select></div>
+          <div class="form-group" style="grid-column: span 2;"><label class="form-label">점검 항목명 <span class="req">*</span></label><input type="text" id="chkTitle" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label">비고 / 메모</label><input type="text" id="chkNote" class="form-control" /></div>
+          <div class="form-group"><label class="form-label">파일 및 이미지 첨부</label><input type="file" id="chkFiles" class="form-control" multiple /></div>
+          <div class="form-group full" style="flex-direction:row; justify-content:flex-end;"><button type="submit" class="btn btn-primary">체크리스트 추가</button></div>
+        </form>
+      </section>
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📋 체크리스트 목록</div>
+          <div class="search-bar-wrap">
+            <input type="text" id="chkSearchInput" class="form-control search-input-box" placeholder="항목명 / 비고 / 일자 검색..." />
+            <button type="button" id="chkSearchResetBtn" class="btn btn-sm">초기화</button>
+            <span id="chkProgressBadge" class="badge badge-progress">완료율 0%</span>
+          </div>
+        </div>
+        <div id="chkListContainer"></div>
+      </section>
+    </main><footer id="appFooter"></footer>
+  </div>
+  <script src="js/types.js"></script><script src="js/store.js"></script><script src="js/security.js"></script><script src="js/ui.js"></script><script src="js/modules/checklist.js"></script>
+  <script>TeodUI.initShell('SaveCheckList.html'); TeodSecurity.guardPageAccess(() => TeodChecklistModule.init());</script>
+</body>
+</html>

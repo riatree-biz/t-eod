@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>t-eod | 세무 응대관리</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header id="appHeader"></header><aside id="appSidebar"></aside>
+  <div id="appWrapper" class="app-wrapper">
+    <main class="app-container">
+      <div class="page-header">
+        <div><h1 class="page-title">거래처 응대관리</h1><p class="page-desc">거래처 자동 매핑, 예문 삽입, 마감임박 팝업 알림, 행(Row) 클릭 상세 수정 및 엑셀 입출력을 지원합니다.</p></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="srvExcelTplBtn" class="btn btn-sm">📄 엑셀 양식받기</button>
+          <button type="button" id="srvExcelUploadBtn" class="btn btn-sm">📥 엑셀 업로드</button>
+          <input type="file" id="srvExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" />
+          <button type="button" id="srvExcelExportBtn" class="btn btn-primary btn-sm">📤 엑셀 내보내기</button>
+        </div>
+      </div>
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">➕ 신규 응대 등록</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <select id="srvTemplateSelect" class="form-control" style="width:300px; max-width:100%;"></select>
+            <button type="button" id="srvInsertTplBtn" class="btn btn-sub btn-sm">💬 예문 삽입</button>
+          </div>
+        </div>
+        <form id="srvForm" class="form-grid">
+          <div class="form-group"><label class="form-label">거래처 선택 <span class="req">*</span></label><select id="srvClientSelect" class="form-control" required></select></div>
+          <div class="form-group"><label class="form-label">연락처 (자동매핑)</label><input type="text" id="srvContact" class="form-control" /></div>
+          <div class="form-group"><label class="form-label">응대일자</label><input type="datetime-local" id="srvServiceDate" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label">마감일자</label><input type="datetime-local" id="srvDueDate" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label">처리일자</label><input type="datetime-local" id="srvCompletedDate" class="form-control" /></div>
+          <div class="form-group"><label class="form-label">응대채널</label><select id="srvChannel" class="form-control"><option value="카카오톡">카카오톡</option><option value="문자">문자</option><option value="전화">전화</option><option value="이메일">이메일</option><option value="팩스">팩스</option><option value="방문&대면">방문&대면</option></select></div>
+          <div class="form-group"><label class="form-label">요청유형</label><select id="srvRequestType" class="form-control"><option value="증빙">증빙</option><option value="세금계산서">세금계산서</option><option value="급여·퇴직원천세">급여·퇴직원천세</option><option value="부가세">부가세</option><option value="법인세">법인세</option><option value="결산">결산</option><option value="단순문의">단순문의</option></select></div>
+          <div class="form-group"><label class="form-label">처리상태</label><select id="srvStatus" class="form-control"><option value="미응대">미응대</option><option value="처리중">처리중</option><option value="처리완료">처리완료</option><option value="취소응대">취소응대</option></select></div>
+          <div class="form-group"><label class="form-label">응대자</label><input type="text" id="srvStaff" class="form-control" value="최세무" /></div>
+          <div class="form-group"><label class="form-label">파일/이미지 첨부</label><input type="file" id="srvFiles" class="form-control" multiple /></div>
+          <div class="form-group full"><label class="form-label">응대내용 <span class="req">*</span></label><textarea id="srvContent" class="form-control" required></textarea></div>
+          <div class="form-group full"><label class="form-label">비고</label><input type="text" id="srvNote" class="form-control" /></div>
+          <div class="form-group full" style="flex-direction:row; justify-content:flex-end;"><button type="submit" class="btn btn-primary">응대내역 저장</button></div>
+        </form>
+      </section>
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📑 응대관리 목록 (Row 선택 시 상세 확인 및 수정 팝업)</div>
+          <div class="search-bar-wrap">
+            <input type="text" id="srvSearchInput" class="form-control search-input-box" placeholder="거래처 / 연락처 / 내용 / 담당자 검색..." />
+            <select id="srvStatusFilter" class="form-control" style="width:140px;"><option value="ALL">전체 상태</option><option value="미응대">미응대</option><option value="처리중">처리중</option><option value="처리완료">처리완료</option><option value="취소응대">취소응대</option></select>
+            <button type="button" id="srvSearchResetBtn" class="btn btn-sm">초기화</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>상태</th><th>거래처</th><th>연락처</th><th>응대일자</th><th>마감일자</th><th>처리일자</th><th>채널</th><th>요청유형</th><th>응대내용</th><th>응대자</th><th>첨부</th><th>관리</th></tr></thead><tbody id="srvTableBody"></tbody></table></div>
+      </section>
+    </main><footer id="appFooter"></footer>
+  </div>
+  <div id="srvDetailModal" class="modal-backdrop"><div class="modal-box"><div class="modal-header"><div class="card-title">🔍 응대 상세 확인 및 수정</div><button type="button" class="btn btn-sm" onclick="document.getElementById('srvDetailModal').classList.remove('open')">닫기 ✕</button></div><div id="srvModalBody"></div></div></div>
+  <script src="js/types.js"></script><script src="js/store.js"></script><script src="js/security.js"></script><script src="js/excel.js"></script><script src="js/ui.js"></script><script src="js/modules/service.js"></script>
+  <script>TeodUI.initShell('SaveServiceList.html'); TeodSecurity.guardPageAccess(() => TeodServiceModule.init());</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>t-eod | 업무정리 및 보고서 요약</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header id="appHeader"></header><aside id="appSidebar"></aside>
+  <div id="appWrapper" class="app-wrapper">
+    <main class="app-container">
+      <div class="page-header">
+        <div><h1 class="page-title">주요 업무정리 및 기간별 요약</h1><p class="page-desc">응대관리 데이터를 연동하거나 직접 업무를 등록하고 일일·주간·월간 업무 요약을 산출합니다.</p></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="wrkImportServiceBtn" class="btn btn-sub btn-sm">🔗 응대관리 데이터 불러오기</button>
+          <button type="button" id="wrkExcelTplBtn" class="btn btn-sm">📄 엑셀 양식받기</button>
+          <button type="button" id="wrkExcelUploadBtn" class="btn btn-sm">📥 엑셀 업로드</button>
+          <input type="file" id="wrkExcelInput" accept=".xlsx,.xls,.csv" style="display:none;" />
+          <button type="button" id="wrkExcelExportBtn" class="btn btn-primary btn-sm">📤 엑셀 내보내기</button>
+        </div>
+      </div>
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📝 자동 업무 요약 리포트</div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="date" id="wrkBaseDate" class="form-control" style="width:155px;" />
+            <button type="button" class="btn btn-primary btn-sm" data-summary-period="daily">일일기록 요약</button>
+            <button type="button" class="btn btn-sm" data-summary-period="weekly">주간 요약</button>
+            <button type="button" class="btn btn-sm" data-summary-period="monthly">월간 요약</button>
+          </div>
+        </div>
+        <div id="wrkSummaryOutput" class="summary-box">상단의 [일일기록 요약], [주간 요약], [월간 요약] 버튼을 클릭하면 해당 기간의 업무 내역이 요약 표출됩니다.</div>
+      </section>
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">➕ 주요 업무 직접 등록</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <select id="wrkTemplateSelect" class="form-control" style="width:300px; max-width:100%;"></select>
+            <button type="button" id="wrkInsertTplBtn" class="btn btn-sub btn-sm">🗂️ 예문 삽입</button>
+          </div>
+        </div>
+        <form id="wrkForm" class="form-grid">
+          <div class="form-group"><label class="form-label">업무일자 <span class="req">*</span></label><input type="date" id="wrkDate" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label">거래처명</label><input type="text" id="wrkClientName" class="form-control" /></div>
+          <div class="form-group"><label class="form-label">업무분류</label><select id="wrkCategory" class="form-control"><option value="부가세">부가세</option><option value="원천세">원천세</option><option value="법인세">법인세</option><option value="종합소득세">종합소득세</option><option value="결산">결산</option><option value="세금계산서">세금계산서</option><option value="일반행정">일반행정</option></select></div>
+          <div class="form-group"><label class="form-label">진행상태</label><select id="wrkStatus" class="form-control"><option value="진행중">진행중</option><option value="완료">완료</option></select></div>
+          <div class="form-group" style="grid-column: span 2;"><label class="form-label">주요 업무 제목 <span class="req">*</span></label><input type="text" id="wrkTitle" class="form-control" required /></div>
+          <div class="form-group"><label class="form-label">파일/이미지 첨부</label><input type="file" id="wrkFiles" class="form-control" multiple /></div>
+          <div class="form-group full"><label class="form-label">상세 정리 내용</label><textarea id="wrkDetail" class="form-control"></textarea></div>
+          <div class="form-group full" style="flex-direction:row; justify-content:flex-end;"><button type="submit" class="btn btn-primary">업무정리 저장</button></div>
+        </form>
+      </section>
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">📋 등록된 업무정리 내역</div>
+          <div class="search-bar-wrap">
+            <input type="text" id="wrkSearchInput" class="form-control search-input-box" placeholder="거래처 / 분류 / 제목 / 상세내용 검색..." />
+            <button type="button" id="wrkSearchResetBtn" class="btn btn-sm">초기화</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>일자</th><th>출처구분</th><th>거래처</th><th>분류</th><th>주요 업무 제목</th><th>상세내용</th><th>상태</th><th>첨부</th><th>관리</th></tr></thead><tbody id="wrkTableBody"></tbody></table></div>
+      </section>
+    </main><footer id="appFooter"></footer>
+  </div>
+  <script src="js/types.js"></script><script src="js/store.js"></script><script src="js/security.js"></script><script src="js/excel.js"></script><script src="js/ui.js"></script><script src="js/modules/work.js"></script>
+  <script>TeodUI.initShell('SaveWorkList.html'); TeodSecurity.guardPageAccess(() => TeodWorkModule.init());</script>
+</body>
+</html>

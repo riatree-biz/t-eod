@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>t-eod | 시스템 설정관리</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="appHeader"></header><aside id="appSidebar"></aside>
+  <div id="appWrapper" class="app-wrapper">
+    <main class="app-container">
+      <div class="page-header"><div><h1 class="page-title">시스템 환경 및 보안 설정</h1><p class="page-desc">보안 잠금, 개인정보 마스킹, 테마, 비밀번호 및 자주 쓰는 예문을 통합 관리합니다.</p></div></div>
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">⚙️ 전역 보안 및 시스템 환경 설정</div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="setExportConfigBtn" class="btn btn-sm">📥 config.json 다운로드</button>
+            <button type="button" id="setSaveAllBtn" class="btn btn-primary">💾 전체 설정 저장</button>
+          </div>
+        </div>
+        <div class="switch-row"><div><strong>1. 데이터 보안 기능 (ON / OFF)</strong><div style="font-size:12px; color:var(--text-secondary);">ON 설정 시 각 화면 접근마다 비밀번호 인증 후 데이터를 로드합니다.</div></div><input type="checkbox" id="setSecurityEnabled" class="toggle-input" /></div>
+        <div class="switch-row"><div><strong>2. 개인정보 마스킹 기능 (ON / OFF)</strong><div style="font-size:12px; color:var(--text-secondary);">성명, 전화번호, 계좌번호, Tax ID, 비밀번호를 별표(*)로 보호합니다.</div></div><input type="checkbox" id="setMaskingEnabled" class="toggle-input" /></div>
+        <div class="switch-row"><div><strong>3. 화면 테마 모드 (라이트모드 / 다크모드)</strong></div><select id="setTheme" class="form-control" style="width:160px;"><option value="light">라이트 모드 (Light)</option><option value="dark">다크 모드 (Dark)</option></select></div>
+        <div class="switch-row"><div><strong>4. 데이터 일자 / 일시 저장 형식</strong></div><select id="setDateTimeFormat" class="form-control" style="width:180px;"><option value="datetime">일시 (YYYY-MM-DD HH:mm)</option><option value="date">일자 (YYYY-MM-DD)</option></select></div>
+        <div class="switch-row" style="border-bottom:none;"><div><strong>5. 데이터 접근자 비밀번호 설정 (config 연동)</strong></div><input type="text" id="setAccessPassword" class="form-control" style="width:200px;" /></div>
+      </section>
+      <section class="grid-2">
+        <div class="card"><div class="card-header"><div class="card-title">💬 응대관리 자주 쓰는 예문 관리</div></div><div style="display:flex; gap:8px; margin-bottom:12px;"><input type="text" id="newServiceTplInput" class="form-control" placeholder="새 응대 예문 입력..." /><button type="button" id="addServiceTplBtn" class="btn btn-primary btn-sm">추가</button></div><ul id="serviceTplList" style="list-style:none; display:flex; flex-direction:column; gap:6px;"></ul></div>
+        <div class="card"><div class="card-header"><div class="card-title">🗂️ 업무정리 자주 쓰는 예문 관리</div></div><div style="display:flex; gap:8px; margin-bottom:12px;"><input type="text" id="newWorkTplInput" class="form-control" placeholder="새 업무 예문 입력..." /><button type="button" id="addWorkTplBtn" class="btn btn-primary btn-sm">추가</button></div><ul id="workTplList" style="list-style:none; display:flex; flex-direction:column; gap:6px;"></ul></div>
+      </section>
+    </main><footer id="appFooter"></footer>
+  </div>
+  <script src="js/types.js"></script><script src="js/store.js"></script><script src="js/security.js"></script><script src="js/ui.js"></script><script src="js/modules/setting.js"></script>
+  <script>TeodUI.initShell('SaveSatting.html'); TeodSecurity.guardPageAccess(() => TeodSettingModule.init());</script>
+</body>
+</html>
